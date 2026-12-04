@@ -1,7 +1,16 @@
 package service;
 
+import model.Reserva;
+import repository.ReservaRepository;
+
+import java.time.LocalDate;
+
 public class ReservaService {
-    public ReservaService(Object repository) {
+
+    private final ReservaRepository repository;
+
+    public ReservaService(ReservaRepository repository) {
+        this.repository = repository;
 
     }
 
@@ -32,6 +41,12 @@ public class ReservaService {
         if (!fecha.isAfter(java.time.LocalDate.now())) {
             return "Debe ingresar una fecha valida";
         }
+
+        Reserva reserva = new Reserva(
+                habitacion,
+                nombre,
+                fecha
+        );
 
         return "";
     }

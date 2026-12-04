@@ -1,8 +1,10 @@
 package service;
 
 import org.junit.jupiter.api.Test;
+import repository.ReservaRepository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
 
 class ReservaServiceTest {
 
@@ -32,6 +34,15 @@ class ReservaServiceTest {
         ReservaService service = new ReservaService(null);
         String resultado = service.registrar("123", "Carlos", java.time.LocalDate.now().minusDays(1));
         assertEquals("Debe ingresar una fecha valida", resultado);
+    }
+
+    @Test
+    void test5_RegistroExitoso() {
+        ReservaRepository repository = mock(ReservaRepository.class);
+        ReservaService service = new ReservaService(repository);
+        String resultado = service.registrar("123", "Carlos", java.time.LocalDate.now().plusDays(5));
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(repository, times(1)).guardar(any());
     }
 
 }
