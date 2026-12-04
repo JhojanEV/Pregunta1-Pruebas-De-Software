@@ -27,4 +27,11 @@ class ReservaServiceTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
     }
 
+    @Test
+    void test4_FechaInvalida() {
+        ReservaService service = new ReservaService(null);
+        String resultado = service.registrar("123", "Carlos", java.time.LocalDate.now().minusDays(1));
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
+
 }
