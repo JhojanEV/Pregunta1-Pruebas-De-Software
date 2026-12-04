@@ -48,6 +48,8 @@ public class ReservaService {
                 fecha
         );
 
-        return "";
+        repository.guardar(reserva);
+
+        return "El registro ha sido exitoso";
     }
 }
