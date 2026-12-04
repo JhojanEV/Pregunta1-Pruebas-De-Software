@@ -17,6 +17,10 @@ public class ReservaService {
             return "Debe ingresar los datos requeridos";
         }
 
+        if (!habitacion.matches("[123][0-9]{2}")) {
+            return "Ingrese una habitación valida";
+        }
+
         return "";
     }
 }
