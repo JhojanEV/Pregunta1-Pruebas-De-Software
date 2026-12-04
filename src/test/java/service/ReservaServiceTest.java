@@ -19,4 +19,12 @@ class ReservaServiceTest {
         String resultado = service.registrar("400", "Carlos", java.time.LocalDate.now().plusDays(2));
         assertEquals("Ingrese una habitación valida", resultado);
     }
+
+    @Test
+    void test3_NombreInvalido() {
+        ReservaService service = new ReservaService(null);
+        String resultado = service.registrar("123", "Ana", java.time.LocalDate.now().plusDays(2));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
+
 }
